@@ -1,0 +1,11 @@
+# Optional download mirrors for builds in mainland China (USTC / TUNA / npmmirror), over versions.toml's [mirrors]:
+#   SW_MIRRORS=docker/mirrors.cn.toml docker/build.sh blender
+# GitHub and the ffmpeg static builds have no mirror here: give them a proxy with SW_BUILD_PROXY and keep the mirrors
+# below out of it with SW_BUILD_NO_PROXY (docker/build.sh sets that list itself when SW_MIRRORS is used).
+[mirrors]
+docker = "docker.1ms.run"
+apt = "mirrors.ustc.edu.cn"
+pip = "https://mirrors.ustc.edu.cn/pypi/simple"
+npm = "https://registry.npmmirror.com"
+node = "https://mirrors.ustc.edu.cn/node"
+blender = "https://mirrors.tuna.tsinghua.edu.cn/blender/release"

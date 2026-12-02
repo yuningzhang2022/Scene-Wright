@@ -1,0 +1,28 @@
+# Local configuration and run outputs
+models.toml
+output/
+.state/
+.venv/
+__pycache__/
+*.blend1
+
+# The full dataset is distributed separately (data/README.md); the repository carries the start scene and the S1_001 sample.
+data/tasks/*
+!data/tasks/_start/
+!data/tasks/S1_001_T1/
+data/gt_readable/*
+!data/gt_readable/S1_001/
+data/worldeval/*
+!data/worldeval/S1_001/
+
+# Evaluation outputs written next to the ground-truth side (eval/evaluate.py); the ground-truth files stay tracked.
+data/worldeval/*/export/
+data/worldeval/*/logs/
+data/worldeval/*/metrics_v2/
+data/worldeval/*/seen/*
+!data/worldeval/*/seen/gt.npz
+data/worldeval/*/dino/dino_v5.json
+data/worldeval/*/dino/renders_v5/*
+!data/worldeval/*/dino/renders_v5/gt/
+data/worldeval/*/dino/renders_geo/*
+!data/worldeval/*/dino/renders_geo/gt/

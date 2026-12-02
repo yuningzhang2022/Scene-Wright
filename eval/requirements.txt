@@ -1,0 +1,9 @@
+# Python for eval/evaluate.py (the Blender stages run in Blender 4.5's own Python).
+# The paper's scores were computed with torch 2.14 (CUDA), transformers 5.20, scipy 1.18, POT 0.9.7, numpy, pillow.
+numpy
+scipy
+pillow
+torch          # CUDA build: the voxel visibility (seen.py) and DINOv2 run on the GPU
+transformers   # facebook/dinov2-large, downloaded from the Hugging Face hub on first use
+pot            # exact EMD (W1)
+# faiss-gpu-cu12   optional; WE_KNN=faiss uses it for nearest neighbours (default: scipy cKDTree, exact)

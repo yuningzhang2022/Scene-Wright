@@ -1,0 +1,12 @@
+# The agent's media toolkit (Python side), installed into /opt/media.
+numpy==2.5.3
+scipy==1.18.1
+pillow==12.3.0
+opencv-python-headless==5.0.0.93
+imageio==2.38.0
+av==19.0.1
+matplotlib==3.11.2
+scikit-image==0.26.0
+trimesh==5.1.1
+shapely==2.2.0
+pandas==3.0.6

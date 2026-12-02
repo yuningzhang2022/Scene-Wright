@@ -1,0 +1,46 @@
+{
+ "name": "S1_001 T1",
+ "scene": "S1_001",
+ "kind": "T1",
+ "task": "reconstruct",
+ "modality": "multiview",
+ "tools": "views",
+ "budget": {
+  "seconds": 3600,
+  "steps": null
+ },
+ "version": 1,
+ "scene_format": "sw4-scene-v1",
+ "series": "T",
+ "pair": null,
+ "form": "one-way street (one straight street lined on both sides)",
+ "views": [
+  {
+   "index": 1
+  },
+  {
+   "index": 2
+  },
+  {
+   "index": 3
+  },
+  {
+   "index": 4
+  },
+  {
+   "index": 5
+  },
+  {
+   "index": 6
+  },
+  {
+   "index": 7
+  },
+  {
+   "index": 8
+  },
+  {
+   "index": 9
+  }
+ ]
+}

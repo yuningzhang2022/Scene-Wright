@@ -1,0 +1,51 @@
+# Copy to models.toml. A channel is an API endpoint; `key_env` names the environment variable holding its key
+# (export it before a run; it never goes into the repository, an image or the run's files: the runner scrubs it).
+# A model's table name is what you pass to --model and the name of its output dir; `id` is its name on the channel.
+#
+# wire: the API opencode speaks to the channel: "responses" (OpenAI Responses), "chat" (chat completions),
+#       "anthropic" (Messages), "google" (Gemini). Codex always uses Responses, Claude Code Messages, Gemini CLI Gemini.
+
+[defaults]
+max_output_tokens = 32000
+context_window = 200000
+reasoning_effort = "high"   # every harness sends it in its own way; a model may set its own, or "" for none
+
+[channels.openai]
+base_url = "https://api.openai.com/v1"
+key_env = "OPENAI_API_KEY"
+wire = "responses"
+
+[channels.anthropic]
+base_url = "https://api.anthropic.com/v1"
+key_env = "ANTHROPIC_API_KEY"
+wire = "anthropic"
+
+[channels.google]
+base_url = "https://generativelanguage.googleapis.com/v1beta"
+key_env = "GEMINI_API_KEY"
+wire = "google"
+
+[channels.deepseek]
+base_url = "https://api.deepseek.com/v1"
+key_env = "DEEPSEEK_API_KEY"
+wire = "chat"
+
+# Examples (replace the ids with the models you use).
+[models."gpt-example"]
+id = "gpt-5"
+channel = "openai"
+context_window = 272000
+
+[models."claude-example"]
+id = "claude-sonnet-4-5"
+channel = "anthropic"
+
+[models."gemini-example"]
+id = "gemini-2.5-pro"
+channel = "google"
+context_window = 1048576
+
+[models."deepseek-example"]
+id = "deepseek-chat"
+channel = "deepseek"
+context_window = 128000

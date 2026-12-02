@@ -1,0 +1,87 @@
+# Compose stack for a single SceneWright run:
+#   - blender: Blender 4.5 behind the MCP proxy (port 8000)
+#   - agent:   isolated agent container on an internal-only Docker network
+#   - egress:  allow-list HTTP CONNECT proxy permitting only the configured model endpoint
+#
+# scenewright.runner populates SW_* environment variables and adds compose.run.json for GPU assignment.
+
+services:
+  blender:
+    image: ${SW_BLENDER_IMAGE}
+    init: true
+    command: /opt/proxy/bin/python -m scenewright.proxy serve --tools ${SW_TOOLS} --max-steps ${SW_MAX_STEPS} --scene scene.blend
+    environment:
+      PYTHONPATH: /opt/scenewright
+    volumes:
+      - ${SW_CODE}:/opt/scenewright/scenewright:ro  # the package, from the repo
+      - ${SW_RUN}/work:/work
+      - ${SW_RUN}/input:/work/input:ro
+      - ${SW_RUN}/trajectory:/trajectory
+      - ${SW_RUN}/scenes:/scenes
+      - ${SW_RUN}/logs:/logs
+    networks: [internal]
+    labels: [sw.project=scenewright]
+    mem_limit: ${SW_MEMORY:-64g}
+    pids_limit: 4096
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8000/health"]
+      interval: 2s
+      timeout: 3s
+      retries: 150
+
+  agent:
+    image: ${SW_AGENT_IMAGE}
+    init: true
+    command: sleep infinity
+    user: "${SW_UID}:${SW_UID}"
+    working_dir: /work
+    environment:
+      HOME: /home/agent
+      HTTPS_PROXY: http://egress:3128  # the model channel only (scenewright.egress); codex keeps *PROXY* out of the agent's shell
+      https_proxy: http://egress:3128
+      HTTP_PROXY: http://egress:3128
+      http_proxy: http://egress:3128
+      NO_PROXY: localhost,127.0.0.1,blender,egress
+      no_proxy: localhost,127.0.0.1,blender,egress
+    volumes:
+      - ${SW_RUN}/work:/work
+      - ${SW_RUN}/input:/work/input:ro
+      - ${SW_RUN}/home:/home/agent
+      - ${SW_RELAY}:/opt/agy/relay.py:ro
+    networks: [internal]
+    labels: [sw.project=scenewright]
+    mem_limit: ${SW_MEMORY:-64g}
+    pids_limit: 4096
+    depends_on:
+      blender:
+        condition: service_healthy
+      egress:
+        condition: service_healthy
+
+  egress:
+    image: ${SW_BLENDER_IMAGE}  # for its Python; Blender is not used here
+    init: true
+    command: /opt/proxy/bin/python -m scenewright.egress
+    user: "65534:65534"
+    environment:
+      PYTHONPATH: /opt/scenewright
+      SW_EGRESS_ALLOW: ${SW_EGRESS_ALLOW:-}
+    volumes:
+      - ${SW_CODE}:/opt/scenewright/scenewright:ro
+    networks: [internal, egress]
+    labels: [sw.project=scenewright]
+    mem_limit: 1g
+    pids_limit: 256
+    healthcheck:
+      test: ["CMD", "/opt/proxy/bin/python", "-c", "import socket; socket.create_connection(('127.0.0.1', 3128), 2).close()"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+networks:
+  internal:
+    external: true
+    name: ${SW_NETWORK}
+  egress:
+    external: true
+    name: sw-egress

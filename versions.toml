@@ -1,0 +1,37 @@
+# Every pinned version, in one place. docker/build.sh passes [base], [mirrors] (as MIRROR_<KEY>) and the image's own
+# section to docker/<image>/Dockerfile as build args, keys upper-cased. Point [mirrors] at local mirrors if downloads are slow.
+
+[base]
+ubuntu = "22.04"
+uv = "0.13.0"
+
+[mirrors]
+docker = "docker.io"
+apt = "archive.ubuntu.com"
+pip = "https://pypi.org/simple"
+npm = "https://registry.npmjs.org"
+node = "https://nodejs.org/dist"
+blender = "https://download.blender.org/release"
+github = "https://github.com"
+ffmpeg = "https://johnvansickle.com/ffmpeg/releases"
+
+[blender]  # scenewright-blender: Blender 4.5 and the Python the MCP proxy runs on
+blender = "4.5.14"
+proxy_python = "3.14"
+mcp = "2.3.0"
+
+[agent]  # scenewright-agent: Codex, opencode and a media toolkit (Python packages pinned in docker/agent/requirements.txt)
+media_python = "3.12"
+node = "24.21.0"
+ffmpeg = "7.0.2"
+imagemagick = "7.1.2-32"
+codex = "0.160.0"
+opencode = "1.19.0"
+
+[agent-claude]  # scenewright-agent-claude = scenewright-agent + Claude Code
+base_image = "scenewright-agent:latest"
+claude_code = "2.1.308"
+
+[agent-gemini]  # scenewright-agent-gemini = scenewright-agent + Gemini CLI
+base_image = "scenewright-agent:latest"
+gemini_cli = "0.66.0"

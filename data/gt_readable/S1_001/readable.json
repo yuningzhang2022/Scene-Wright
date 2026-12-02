@@ -1,0 +1,169 @@
+{
+ "scene": "S1_001",
+ "site": {
+  "bounds": [
+   -65.0,
+   -37.5,
+   63.2,
+   38.0
+  ]
+ },
+ "units": [
+  {
+   "category": "building"
+  },
+  {
+   "category": "building"
+  },
+  {
+   "category": "building"
+  },
+  {
+   "category": "building"
+  },
+  {
+   "category": "building"
+  },
+  {
+   "category": "building"
+  },
+  {
+   "category": "building"
+  },
+  {
+   "category": "building"
+  },
+  {
+   "category": "trash_can"
+  },
+  {
+   "category": "hydrant"
+  },
+  {
+   "category": "trash_can"
+  },
+  {
+   "category": "kiosk"
+  },
+  {
+   "category": "kiosk"
+  },
+  {
+   "category": "bus_stop"
+  },
+  {
+   "category": "hydrant"
+  },
+  {
+   "category": "mailbox"
+  },
+  {
+   "category": "trash_can"
+  },
+  {
+   "category": "trash_can"
+  },
+  {
+   "category": "street_light"
+  },
+  {
+   "category": "street_light"
+  },
+  {
+   "category": "street_light"
+  },
+  {
+   "category": "street_light"
+  },
+  {
+   "category": "street_light"
+  },
+  {
+   "category": "street_light"
+  },
+  {
+   "category": "street_light"
+  },
+  {
+   "category": "street_light"
+  },
+  {
+   "category": "street_light"
+  },
+  {
+   "category": "street_light"
+  },
+  {
+   "category": "tree"
+  },
+  {
+   "category": "tree"
+  },
+  {
+   "category": "tree"
+  },
+  {
+   "category": "tree"
+  },
+  {
+   "category": "tree"
+  },
+  {
+   "category": "tree"
+  },
+  {
+   "category": "tree"
+  },
+  {
+   "category": "tree"
+  },
+  {
+   "category": "tree"
+  },
+  {
+   "category": "tree"
+  },
+  {
+   "category": "tree"
+  },
+  {
+   "category": "tree"
+  },
+  {
+   "category": "vehicle"
+  },
+  {
+   "category": "vehicle"
+  },
+  {
+   "category": "vehicle"
+  },
+  {
+   "category": "vehicle"
+  },
+  {
+   "category": "vehicle"
+  },
+  {
+   "category": "vehicle"
+  },
+  {
+   "category": "vehicle"
+  },
+  {
+   "category": "vehicle"
+  },
+  {
+   "category": "vehicle"
+  },
+  {
+   "category": "vehicle"
+  },
+  {
+   "category": "vehicle"
+  },
+  {
+   "category": "vehicle"
+  }
+ ]
+}
